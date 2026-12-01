@@ -92,12 +92,6 @@
       "skillPath": "skills/maintaining/justbump/SKILL.md",
       "computedHash": "1bf3f45233185969e5d372ae48ae5afae504fdf4c70775d73cfddf9e59789429"
     },
-    "mcp-builder": {
-      "source": "lumirelle/skills",
-      "sourceType": "github",
-      "skillPath": "skills/building/mcp-builder/SKILL.md",
-      "computedHash": ""
-    },
     "migrate-to-shoehorn": {
       "source": "lumirelle/skills",
       "commit": "d39c5a544b6f78732dc647da7f4da25085ebc661",
@@ -146,12 +140,6 @@
       "sourceType": "github",
       "skillPath": "skills/starting/setup-matt-pocock-skills/SKILL.md",
       "computedHash": "cd4bad301572f9959fe4183c4f984309ed8736e8a5103928981c1197d34fa8be"
-    },
-    "skill-creator": {
-      "source": "lumirelle/skills",
-      "sourceType": "github",
-      "skillPath": "skills/building/skill-creator/SKILL.md",
-      "computedHash": ""
     },
     "tdd": {
       "source": "lumirelle/skills",
