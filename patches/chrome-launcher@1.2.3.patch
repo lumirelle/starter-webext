@@ -1,7 +1,7 @@
 diff --git a/dist/chrome-launcher.js b/dist/chrome-launcher.js
 --- a/dist/chrome-launcher.js
 +++ b/dist/chrome-launcher.js
-@@ -116,8 +116,12 @@
+@@ -132,8 +132,12 @@
          }
          if (!this.useDefaultProfile) {
              // Place Chrome profile in a custom location we'll rm -rf later
