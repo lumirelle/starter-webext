@@ -8,8 +8,6 @@ export const options = {
   unocss: true,
   typescript: { tsconfigPath: 'tsconfig.json' },
   oxlint: { typeAware: true, typeCheck: true },
-  // `.agents` and `.claude` hold vendored skills, not this project's source.
-  ignores: ['.agents/**', '.claude/**'],
 } satisfies Options
 
 /**
