@@ -15,7 +15,7 @@
     "@lumirelle/tsconfig": "^0.2.0",
     "@playwright/test": "^1.65.2",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^26.6.11",
+    "@types/node": "^22.20.8",
     "@types/webextension-polyfill": "^0.12.6",
     "@unocss/eslint-plugin": "^66.13.1",
     "@unocss/reset": "^66.13.1",
