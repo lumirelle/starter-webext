@@ -12,7 +12,7 @@
     "@lumirelle/linter-config": "^0.1.0",
     "@lumirelle/linter-plugins-eslint": "^0.1.0",
     "@lumirelle/linter-plugins-oxlint": "^0.1.0",
-    "@lumirelle/tsconfig": "^0.1.6",
+    "@lumirelle/tsconfig": "^0.2.0",
     "@playwright/test": "^1.65.2",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.11",
