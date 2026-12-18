@@ -26,7 +26,6 @@ local eslint_support_filetypes = {
 }
 
 -- Aligns with `.vscode/settings.json`:
---   `editor.formatOnSave: false`        -> `formatting.format_on_save = false`
 --   `source.fixAll.eslint: "always"`    -> `eslint_fix_all` autocmd below
 --   `source.fixAll.oxc: "always"`       -> `oxlint_fix_all` autocmd below
 --   `source.organizeImports: "never"`   -> default (nothing enabled)
@@ -46,21 +45,6 @@ return {
 				eslint = {
 					filetypes = eslint_support_filetypes,
 				},
-			},
-			formatting = {
-				-- `editor.formatOnSave: false`: no LSP formats on save; fixing is
-				-- done by ESLint/oxlint `FixAll` on save (see autocmds below).
-				format_on_save = false,
-				-- When formatting manually, no LSP client may format the
-				-- eslint-owned filetypes: ESLint (via `LspEslintFixAll`) is the
-				-- formatter there. NOTE: AstroLSP's `filter` receives the LSP
-				-- client; the buffer's filetype is read for the decision.
-				filter = function(_)
-					if vim.tbl_contains(eslint_support_filetypes, vim.bo.filetype) then
-						return false
-					end
-					return true
-				end,
 			},
 			autocmds = {
 				eslint_fix_all = {
