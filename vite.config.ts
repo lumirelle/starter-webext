@@ -1,6 +1,5 @@
 /// <reference types="vitest" />
 
-import type { UserConfig } from 'vite'
 import { dirname, relative } from 'node:path'
 import Vue from '@vitejs/plugin-vue'
 import UnoCSS from 'unocss/vite'
@@ -8,6 +7,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
+import type { UserConfig } from 'vite'
 import { defineConfig } from 'vite'
 import packageJson from './package.json' with { type: 'json' }
 import { isDev, port, r } from './scripts/utils.ts'
@@ -27,26 +27,15 @@ export const sharedConfig: UserConfig = {
     Vue(),
 
     AutoImport({
-      imports: [
-        'vue',
-        {
-          'webextension-polyfill': [['=', 'browser']],
-        },
-      ],
+      imports: ['vue', { 'webextension-polyfill': [['=', 'browser']] }],
       dts: r('src/auto-imports.d.ts'),
     }),
 
     // https://github.com/antfu/unplugin-vue-components
     Components({
       dirs: [r('src/components')],
-      // generate `components.d.ts` for ts support with Volar
       dts: r('src/components.d.ts'),
-      resolvers: [
-        // auto import icons
-        IconsResolver({
-          prefix: '',
-        }),
-      ],
+      resolvers: [IconsResolver({ prefix: '' })],
     }),
 
     // https://github.com/antfu/unplugin-icons
@@ -61,7 +50,7 @@ export const sharedConfig: UserConfig = {
       enforce: 'post',
       apply: 'build',
       transformIndexHtml(html, { path }) {
-        return html.replace(/"\/assets\//g, `"${relative(dirname(path), '/assets')}/`)
+        return html.replaceAll('"/assets/', `"${relative(dirname(path), '/assets')}/`)
       },
     },
   ],

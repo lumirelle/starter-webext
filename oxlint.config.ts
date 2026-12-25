@@ -1,5 +1,7 @@
-// @ts-check
-import { oxlint } from '@lumirelle/linter-config/oxlint'
-import { options, vueOverride } from './linter.config.ts'
+import { oxlint } from '@lumirelle/code-style'
 
-export default oxlint(options).append(vueOverride)
+export default oxlint({
+  type: 'app',
+  typeAware: true,
+  typeCheck: true,
+})

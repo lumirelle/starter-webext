@@ -7,8 +7,8 @@ import { sharedConfig } from './vite.config.js'
 export default defineConfig({
   ...sharedConfig,
   define: {
-    '__DEV__': isDev,
-    '__NAME__': JSON.stringify(packageJson.name),
+    __DEV__: isDev,
+    __NAME__: JSON.stringify(packageJson.name),
     // https://github.com/vitejs/vite/issues/9320
     // https://github.com/vitejs/vite/issues/9186
     'process.env.NODE_ENV': JSON.stringify(isDev ? 'development' : 'production'),

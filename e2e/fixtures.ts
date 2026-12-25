@@ -1,13 +1,21 @@
-import type { BrowserContext } from '@playwright/test'
-import type { Manifest } from 'webextension-polyfill'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
+import type { BrowserContext } from '@playwright/test'
 import { test as base, chromium } from '@playwright/test'
 import fs from 'fs-extra'
 
 const rootDir = path.join(import.meta.dirname, '..')
 
-export const name = (fs.readJsonSync(path.join(rootDir, 'package.json')) as { name: string }).name
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+const pkg: unknown = fs.readJsonSync(path.join(rootDir, 'package.json'))
+if (!isRecord(pkg) || typeof pkg.name !== 'string') {
+  throw new Error('package.json must contain a string name')
+}
+
+export const name = pkg.name
 export const extensionPath = path.join(rootDir, 'extension')
 
 export const test = base.extend<{
@@ -40,11 +48,9 @@ export const test = base.extend<{
 export const expect = test.expect
 
 export function isDevArtifact() {
-  const manifest = fs.readJsonSync(
-    path.resolve(extensionPath, 'manifest.json'),
-  ) as Manifest.WebExtensionManifest
-  return Boolean(
-    typeof manifest.content_security_policy === 'object'
-    && manifest.content_security_policy.extension_pages?.includes('localhost'),
-  )
+  const manifest: unknown = fs.readJsonSync(path.resolve(extensionPath, 'manifest.json'))
+  if (!isRecord(manifest) || !isRecord(manifest.content_security_policy)) return false
+
+  const extensionPages = manifest.content_security_policy.extension_pages
+  return typeof extensionPages === 'string' && extensionPages.includes('localhost')
 }

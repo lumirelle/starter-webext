@@ -6,6 +6,6 @@ describe('logo component', () => {
   it('should render', () => {
     const wrapper = mount(Logo)
 
-    expect(wrapper.html()).toBeTruthy()
+    expect(wrapper.find('a').exists()).toBe(true)
   })
 })

@@ -1,4 +1,4 @@
-import type { StorageLikeAsync, UseStorageAsyncOptions } from '@vueuse/core'
+import type { SerializerAsync, StorageLikeAsync, UseStorageAsyncOptions } from '@vueuse/core'
 import type { RemovableRef } from '@vueuse/shared'
 import type { MaybeRefOrGetter } from 'vue'
 import type { Ref } from 'vue-demi'
@@ -13,23 +13,15 @@ export type WebExtensionStorageOptions<T> = UseStorageAsyncOptions<T>
 
 // https://github.com/vueuse/vueuse/blob/658444bf9f8b96118dbd06eba411bb6639e24e88/packages/core/useStorage/guess.ts
 export function guessSerializerType(rawInit: unknown) {
-  return rawInit == null
-    ? 'any'
-    : rawInit instanceof Set
-      ? 'set'
-      : rawInit instanceof Map
-        ? 'map'
-        : rawInit instanceof Date
-          ? 'date'
-          : typeof rawInit === 'boolean'
-            ? 'boolean'
-            : typeof rawInit === 'string'
-              ? 'string'
-              : typeof rawInit === 'object'
-                ? 'object'
-                : Number.isNaN(rawInit)
-                  ? 'any'
-                  : 'number'
+  if (rawInit == null) return 'any'
+  if (rawInit instanceof Set) return 'set'
+  if (rawInit instanceof Map) return 'map'
+  if (rawInit instanceof Date) return 'date'
+  if (typeof rawInit === 'boolean') return 'boolean'
+  if (typeof rawInit === 'string') return 'string'
+  if (typeof rawInit === 'object') return 'object'
+  if (Number.isNaN(rawInit)) return 'any'
+  return 'number'
 }
 
 const storageInterface: StorageLikeAsync = {
@@ -43,8 +35,8 @@ const storageInterface: StorageLikeAsync = {
 
   async getItem(key: string) {
     const storedData = await storage.local.get(key)
-
-    return storedData[key] as string
+    const value: unknown = storedData[key]
+    return typeof value === 'string' ? value : null
   },
 }
 
@@ -68,7 +60,7 @@ export function useWebExtensionStorage<T>(
     mergeDefaults = false,
     shallow,
     eventFilter,
-    onError = e => {
+    onError = (e) => {
       console.error(e)
     },
   } = options
@@ -76,8 +68,9 @@ export function useWebExtensionStorage<T>(
   const rawInit: T = toValue(initialValue)
   const type = guessSerializerType(rawInit)
 
-  const data = (shallow ? shallowRef : ref)(initialValue) as Ref<T>
-  const serializer = options.serializer ?? StorageSerializers[type]
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const data = (shallow ? shallowRef : ref)(rawInit) as Ref<T>
+  const serializer: SerializerAsync<T> = options.serializer ?? StorageSerializers[type]
 
   async function read(event?: { key: string; newValue: string | null }) {
     if (event && event.key !== key) return
@@ -86,32 +79,30 @@ export function useWebExtensionStorage<T>(
       const rawValue = event ? event.newValue : await storageInterface.getItem(key)
       if (rawValue == null) {
         data.value = rawInit
-        if (writeDefaults && rawInit !== null)
+        if (writeDefaults && rawInit !== null) {
           await storageInterface.setItem(key, await serializer.write(rawInit))
+        }
       } else if (mergeDefaults === true || typeof mergeDefaults === 'function') {
-        const value = (await serializer.read(rawValue)) as T
-        if (typeof mergeDefaults === 'function') data.value = mergeDefaults(value, rawInit)
-        else if (type === 'object' && !Array.isArray(value))
-          data.value = {
-            ...(rawInit as Record<keyof unknown, unknown>),
-            ...(value as Record<keyof unknown, unknown>),
-          } as T
-        else data.value = value
+        const value = await serializer.read(rawValue)
+        if (typeof mergeDefaults === 'function') {
+          data.value = mergeDefaults(value, rawInit)
+        } else if (type === 'object' && !Array.isArray(value)) {
+          data.value = Object.assign({}, rawInit, value)
+        } else {
+          data.value = value
+        }
       } else {
-        data.value = (await serializer.read(rawValue)) as T
+        data.value = await serializer.read(rawValue)
       }
     } catch (error) {
       onError(error)
     }
   }
 
-  // oxlint-disable-next-line promise/avoid-new
-  const dataReadyPromise = new Promise<T>((resolve, reject) => {
-    // oxlint-disable-next-line promise/prefer-await-to-then
-    read()
-      .then(() => resolve(data.value))
-      .catch(reject)
-  })
+  const dataReadyPromise = (async () => {
+    await read()
+    return data.value
+  })()
 
   async function write() {
     try {
@@ -123,6 +114,7 @@ export function useWebExtensionStorage<T>(
     }
   }
 
+  // oxlint-disable-next-line typescript/no-deprecated
   const { pause: pauseWatch, resume: resumeWatch } = pausableWatch(data, write, {
     flush,
     deep,
@@ -133,12 +125,14 @@ export function useWebExtensionStorage<T>(
     const listener = async (changes: Record<string, Storage.StorageChange>) => {
       try {
         pauseWatch()
-        for (const [key, change] of Object.entries(changes)) {
-          await read({
-            key,
-            newValue: change.newValue as string | null,
-          })
-        }
+        await Promise.all(
+          Object.entries(changes).map(async ([changeKey, change]) => {
+            await read({
+              key: changeKey,
+              newValue: typeof change.newValue === 'string' ? change.newValue : null,
+            })
+          }),
+        )
       } finally {
         resumeWatch()
       }

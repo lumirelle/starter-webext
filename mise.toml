@@ -21,6 +21,7 @@ auto = true
 
 [env]
 _.path = ['{{config_root}}/node_modules/.bin']
+TSRS_LINT_RUN_EXTERNAL_CODE = "1"
 
 [tasks.clear]
 description = "Clear dist files."

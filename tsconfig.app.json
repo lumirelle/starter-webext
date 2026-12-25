@@ -1,12 +1,12 @@
 {
-  "extends": "@lumirelle/tsconfig/vue",
+  "extends": "@lumirelle/code-style/vue",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "paths": {
       "~": ["./src"],
       "~/*": ["./src/*"]
     },
-    "types": ["vite/client"]
+    "types": ["vite/client", "node"]
   },
   "include": ["src/**/*", "*.d.ts"],
   "exclude": []

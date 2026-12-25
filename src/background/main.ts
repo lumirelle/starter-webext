@@ -1,5 +1,5 @@
-import type { Tabs } from 'webextension-polyfill'
 import { onMessage, sendMessage } from 'webext-bridge/background'
+import type { Tabs } from 'webextension-polyfill'
 
 // only on dev mode
 if (import.meta.hot) {
@@ -17,12 +17,24 @@ interface SidePanelApi {
   setPanelBehavior: (options: { openPanelOnActionClick: boolean }) => Promise<void>
 }
 
+function isSidePanelApi(value: unknown): value is SidePanelApi {
+  return (
+    typeof value === 'object'
+    && value !== null
+    && 'setPanelBehavior' in value
+    && typeof value.setPanelBehavior === 'function'
+  )
+}
+
 // to toggle the sidepanel with the action button in chromium:
+// oxlint-disable-next-line typescript/no-unnecessary-condition
 if (USE_SIDE_PANEL) {
   void (async () => {
     try {
-      const { sidePanel } = browser as typeof browser & { sidePanel: SidePanelApi }
-      await sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
+      const sidePanel: unknown = Reflect.get(browser, 'sidePanel')
+      if (isSidePanelApi(sidePanel)) {
+        await sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
+      }
     } catch (error) {
       console.error(error)
     }
@@ -59,7 +71,7 @@ async function notifyPreviousTab({ tabId }: Tabs.OnActivatedActiveInfoType) {
 }
 
 // The listener itself must stay synchronous; the handler's promise is detached.
-browser.tabs.onActivated.addListener(activeInfo => {
+browser.tabs.onActivated.addListener((activeInfo) => {
   void notifyPreviousTab(activeInfo)
 })
 
@@ -67,7 +79,7 @@ onMessage('get-current-tab', async () => {
   try {
     const tab = await browser.tabs.get(previousTabId)
     return {
-      title: tab?.title,
+      title: tab.title,
     }
   } catch {
     return {

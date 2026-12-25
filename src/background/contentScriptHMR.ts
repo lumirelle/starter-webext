@@ -22,6 +22,6 @@ async function injectLatestScripts({ tabId, frameId, url }: WebNavigation.OnComm
 // hmr will not work as Chromium based browser
 //
 // The listener itself must stay synchronous; the handler's promise is detached.
-browser.webNavigation.onCommitted.addListener(details => {
+browser.webNavigation.onCommitted.addListener((details) => {
   void injectLatestScripts(details)
 })

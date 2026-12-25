@@ -1,12 +1,6 @@
 {
   "$schema": "https://nubjs.com/schema/latest.json",
   "install": {
-    "minimumReleaseAgeExclude": [
-      "unocss@66.11.0",
-      "@unocss/*",
-      "@lumirelle/linter-config",
-      "@lumirelle/linter-plugins-eslint",
-      "@lumirelle/linter-plugins-oxlint",
-    ],
+    "minimumReleaseAgeExclude": ["unocss@66.11.0", "@unocss/*", "@lumirelle/code-style", "@vue/content-mapper"],
   },
 }
