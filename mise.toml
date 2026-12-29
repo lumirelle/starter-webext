@@ -3,20 +3,13 @@
 [tools]
 # Environments
 node = "latest"
-nub = "latest"
+aube = "latest"
 # Linters & Formatters
 hk = "latest"
 stylua = "latest"
 pkl = "latest"
 
-[hooks.postinstall]
-run = 'nub pm pin'
-
-[deps.nub]
-description = 'Automatically install Node.js dependencies via nub.'
-sources = ['mise.toml', 'mise.lock', 'package.json', 'nub.lock']
-outputs = ['node_modules/']
-run = 'nub install'
+[deps.aube]
 auto = true
 
 [env]
@@ -36,7 +29,7 @@ run = [{ task = "dev:*", env = { NODE_ENV = "development", EXTENSION = "{{ usage
 depends = "clear"
 
 [tasks."dev:prepare"]
-run = "nub scripts/prepare.ts"
+run = "node scripts/prepare.ts"
 
 [tasks."dev:background"]
 run = "mise run build:background -- --mode development"
@@ -61,7 +54,7 @@ run = [
 ]
 
 [tasks."build:prepare"]
-run = "nub scripts/prepare.ts"
+run = "node scripts/prepare.ts"
 
 [tasks."build:background"]
 run = "vite build --config vite.config.background.ts"

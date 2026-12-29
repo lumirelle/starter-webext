@@ -1,4 +1,4 @@
-import { expect, isDevArtifact, name, test } from './fixtures'
+import { expect, isDevArtifact, name, test } from './fixtures.ts'
 
 test('example test', async ({ page }, testInfo) => {
   testInfo.skip(!isDevArtifact(), 'contentScript is in closed ShadowRoot mode')

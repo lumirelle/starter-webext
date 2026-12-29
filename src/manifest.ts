@@ -1,6 +1,6 @@
 import type { Manifest } from 'webextension-polyfill'
 import pkg from '../package.json' with { type: 'json' }
-import { isDev, isFirefox, port } from '../scripts/utils'
+import { isDev, isFirefox, port } from '../scripts/utils.ts'
 
 export function getManifest() {
   // update this file to update this manifest.json

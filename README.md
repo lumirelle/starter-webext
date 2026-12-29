@@ -55,7 +55,7 @@ A [Vite](https://vitejs.dev/) powered WebExtension ([Chrome](https://developer.c
 ### Dev tools
 
 - [mise](https://mise.jdx.dev/) - toolchain manager and task runner
-- [nub](https://nubjs.com/) - fast Node.js package manager
+- [aube](https://aube.sh/) - fast Node.js package manager
 - [hk](https://github.com/jdx/hk) - git hooks and lint runner
 - [TypeScript](https://www.typescriptlang.org/)
 - [web-ext](https://github.com/mozilla/web-ext) - streamlined experience for developing web extensions
@@ -77,7 +77,7 @@ mise install
 mise run build
 ```
 
-[mise](https://mise.jdx.dev/) installs the pinned toolchain, and the Node.js dependencies are installed through [nub](https://nubjs.com/) as part of `mise run` (see `[deps.nub]` in `mise.toml`).
+[mise](https://mise.jdx.dev/) installs the pinned toolchain, and the Node.js dependencies are installed through [aube](https://aube.sh/) as part of `mise run` (see `[deps.aube]` in `mise.toml`).
 
 ## Usage
 

@@ -1,6 +1,6 @@
 import fs from 'fs-extra'
-import { getManifest } from '../src/manifest'
-import { log, r } from './utils'
+import { getManifest } from '../src/manifest.ts'
+import { log, r } from './utils.ts'
 
 export async function writeManifest() {
   await fs.writeJSON(r('extension/manifest.json'), getManifest(), { spaces: 2 })

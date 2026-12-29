@@ -6,7 +6,7 @@ if (import.meta.hot) {
   // @ts-expect-error for background HMR
   void import('/@vite/client')
   // load latest content script
-  void import('./contentScriptHMR')
+  void import('./contentScriptHMR.ts')
 }
 
 // remove or turn this off if you don't use side panel

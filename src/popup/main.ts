@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import { setupApp } from '~/logic/common-setup'
 import App from './Popup.vue'
-import '../styles'
+import '../styles/index.ts'
 
 const app = createApp(App)
 setupApp(app)

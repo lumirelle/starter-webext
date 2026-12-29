@@ -2,7 +2,7 @@
 import { execSync } from 'node:child_process'
 import { watch } from 'chokidar'
 import fs from 'fs-extra'
-import { isDev, log, port, r } from './utils'
+import { isDev, log, port, r } from './utils.ts'
 
 /**
  * Stub index.html to use Vite in development
@@ -24,7 +24,7 @@ async function stubIndexHtml() {
 }
 
 function writeManifest() {
-  execSync('nub ./scripts/manifest.ts', { stdio: 'inherit' })
+  execSync('node ./scripts/manifest.ts', { stdio: 'inherit' })
 }
 
 writeManifest()

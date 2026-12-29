@@ -8,7 +8,7 @@
   "devDependencies": {
     "@ffflorian/jszip-cli": "^3.18.4",
     "@iconify/json": "^2.2.566",
-    "@lumirelle/code-style": "^0.2.0-beta.9",
+    "@lumirelle/code-style": "^0.2.0-beta.10",
     "@playwright/test": "^1.65.2",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.20.8",
@@ -25,7 +25,6 @@
     "kolorist": "^1.8.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "taze": "^21.3.0",
     "tsrs": "^7.1.0",
     "typescript": "^7.1.2",
     "unocss": "^66.13.1",
@@ -39,16 +38,5 @@
     "web-ext": "^10.9.0",
     "webext-bridge": "^6.0.1",
     "webextension-polyfill": "^0.12.0"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "nub",
-      "version": "^0.11.3",
-      "onFail": "ignore"
-    }
-  },
-  "packageManager": "nub@0.11.3",
-  "patchedDependencies": {
-    "chrome-launcher@1.2.3": "patches/chrome-launcher@1.2.3.patch"
   }
 }
