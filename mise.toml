@@ -19,6 +19,11 @@ TSRS_LINT_RUN_EXTERNAL_CODE = "1"
 [tasks.clear]
 description = "Clear dist files."
 run = "rm -rf extension/dist extension/manifest.json extension.*"
+run_windows = '''
+(if exist extension\dist rd /s /q extension\dist)
+(if exist extension\manifest.json del /f /q extension\manifest.json)
+(if exist extension.* del /f /q extension.*)
+'''
 
 [tasks.dev]
 description = "Run the development build with hot reloading."
@@ -72,6 +77,10 @@ run = { task = "pack:*" }
 [tasks."pack:zip"]
 run = '''
 rm -f extension.zip
+jszip-cli add extension/* -o ./extension.zip
+'''
+run_windows = '''
+(if exist extension.zip del /f /q extension.zip)
 jszip-cli add extension/* -o ./extension.zip
 '''
 

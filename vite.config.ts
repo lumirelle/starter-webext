@@ -35,6 +35,8 @@ export const sharedConfig: UserConfig = {
     Components({
       dirs: [r('src/components')],
       dts: r('src/components.d.ts'),
+      // Each build sees only its own entries. Preserve components resolved by the others.
+      syncMode: 'append',
       resolvers: [IconsResolver({ prefix: '' })],
     }),
 
