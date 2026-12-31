@@ -7,6 +7,7 @@ steps {
   ["oxlint"] = Builtins.ox_lint
   ["oxfmt"] = Builtins.oxfmt
   ["tsrs"] = (Builtins.tsc) {
+    glob = List("**/*.ts", "**/*.tsx", "**/*.vue")
     check = new CommandSpec {
       command = new Command {
         argv = List("tsrs", "--build", "--noEmit", "--runExternalCode", "{{workspace_indicator}}")
